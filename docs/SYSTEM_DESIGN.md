@@ -1,6 +1,7 @@
 # System Design - DataEngineX (kernel + three pillars)
 
-Rewritten 2026-11-23 for the Project Charter. Currency checked
+Rewritten 2026-11-23 for the Project Charter; status lines
+updated 2026-11-30. Currency checked
 against the Nov 2026 competitive/stack research (versions and
 risks below are as of Nov 2026). Decisions marked DEFAULT are
 the recommended defaults in design/ADR_LOG.md (all PROPOSED
@@ -23,7 +24,7 @@ until adopted as a set - charter open item 1).
   +-------------------------+------------------------------+
                             | dispatches jobs (same image)
   +-------------------------v------------------------------+
-  | LAYER 1: dex RUNTIME (one image, local = cloud)        |
+  | LAYER 1: RUNTIME (dex-studio; one image, local = cloud)|
   | init / check / run / receipt / serve + read-only MCP   |
   +-------------------------+------------------------------+
                             | depends on (PyPI pins)
@@ -174,8 +175,9 @@ delegated to dlt 1.32 (ADR-007).
   cloud, the ephemeral egress-restricted container per
   tenant job IS the sandbox.
 - Distribution (ADR-010): container-first (signed,
-  multi-arch, DuckDB extensions baked in) + thin PyPI dex
-  shim. Binaries deferred with a named trigger.
+  multi-arch, DuckDB extensions baked in) + a thin PyPI
+  shim carrying the `dataenginex` command (decision 0012).
+  Binaries deferred with a named trigger.
 - Parity (ADR-016): the cloud runs the IDENTICAL image at
   the IDENTICAL pins. Never-cloud-only list is contractual:
   parse, check, local run, receipts, serve.
@@ -233,11 +235,11 @@ delegated to dlt 1.32 (ADR-007).
 
 ## Licensing
 
-ADR-001 (PROPOSED, charter open item 1): Apache-2.0 + DCO
-+ trademark policy + public no-relicense pledge for the
-foundation. Both repos currently declare MIT (skeleton
-placeholder) - decide before the first release. Standing
-rule: every candidate core dependency's LICENSE file is
-read before adoption (the Nov 2026 landscape moved under
-several tools - Soda Core went ELv2, GX Cloud was acquired
-and withdrawn - which is exactly why the rule exists).
+RESOLVED (decision 0003): Apache-2.0 + DCO + trademark
+policy for the foundation. Both package repositories carry
+the Apache-2.0 LICENSE and declare it in their package
+metadata. Standing rule: every candidate core dependency's
+LICENSE file is read before adoption (the Nov 2026
+landscape moved under several tools - Soda Core went ELv2,
+GX Cloud was acquired and withdrawn - which is exactly why
+the rule exists).

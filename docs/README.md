@@ -34,6 +34,9 @@ definition as code, every run gated, every run receipted.
 ## Status honesty
 
 These documents describe a platform under construction.
-The foundation's definition models exist and are tested;
-the rest is design with named gates. Claims about what
-works are made only for what has passed its gate.
+The foundation kernel (M0) is complete and tested:
+definitions, the local engine, the state store, receipts,
+and the retail golden dataset. The Foresight and Action
+systems are design with named gates, proven in Phase 1.
+Claims about what works are made only for what has passed
+its gate.

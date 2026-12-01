@@ -1,12 +1,13 @@
 # DataEngineX - Vision (aligned to the Project Charter)
 
-Rewritten 2026-11-23. This document states the vision and the
+Rewritten 2026-11-23; status lines updated 2026-11-30.
+This document states the vision and the
 reasoning under it. The governing document is
 PROJECT_CHARTER.md; where any older project document differs
 from the charter, the charter wins. Earlier versions of this
 file framed the product as a developer workbench - that
 framing survives, in its proper place: the workbench is the
-daily experience of the dex runtime (Layer 1), not the vision
+daily experience of the runtime (Layer 1), not the vision
 itself.
 
 ## The vision (Jay's canonical statement, 2026-10-28)
@@ -126,7 +127,7 @@ the kernel's receipts answer #5 for every run of every kind.
 
 ## The daily experience (the workbench, in its place)
 
-The developer-facing experience is the dex runtime: one
+The developer-facing experience is the runtime: one
 install, local-first, the same container image in the cloud.
 init a project from a starter (not an empty folder), check
 definitions before running, run locally in seconds, read the
@@ -141,7 +142,7 @@ it proven."
 
 A kit = realistic synthetic dataset with labelled hard cases
 + a working end-to-end project + drills + a guided path.
-Domain order (charter Section 5, ADR-020): RETAIL first
+Domain order (charter Section 5; decision 0022): RETAIL first
 (sales, stock, expenses - the golden dataset and first app),
 SERVICES second (scheduling + invoicing), HEALTHCARE third
 through a non-PHI wedge only.
@@ -153,7 +154,7 @@ through a non-PHI wedge only.
   onboarding bar, 100% receipt completeness, the baseline
   gate on every production model, citation coverage on AI
   answers, time-to-first-proof, support minutes per tenant.
-- The habit we are building: a developer opens dex daily;
+- The habit we are building: a developer opens the runtime daily;
   an owner reads a brief whose every number carries proof;
   a junior can honestly say "I have handled a double-run,
   late data, and schema drift - here is my run history."

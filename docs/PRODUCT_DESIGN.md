@@ -1,6 +1,7 @@
 # Product Design - DataEngineX (three pillar tracks)
 
-Rewritten 2026-11-23 for the Project Charter. Milestones run
+Rewritten 2026-11-23 for the Project Charter; status lines
+updated 2026-11-30. Milestones run
 on THREE PILLAR TRACKS (Clarity / Foresight / Action) over
 one kernel, inside the charter's Phase 0-4 roadmap. Evidence
 honesty: items marked THIN come from single/blog/vendor
@@ -93,7 +94,7 @@ primary evidence compares daily-brief vs dashboard retention
 for SMB retail - the brief is a labelled bet; the concierge
 pilots generate the real evidence: renewal + feedback.)
 
-## Second and third apps (ADR-020)
+## Second and third apps (decision 0022)
 
 - SERVICES (scheduling + invoicing shapes): second, reusing
   the same three-pillar composition.
@@ -104,7 +105,7 @@ pilots generate the real evidence: renewal + feedback.)
 ## Pricing shape (design intent, not a launch decision)
 
 - Foundation, pillar systems, runtime: free, open source
-  (license per ADR-001 - open charter item).
+  (Apache-2.0, decision 0003).
 - Cloud/apps: per-BUSINESS subscription (not per-seat -
   SMB owners share logins anyway; per-seat punishes the
   tiny teams we serve). Usage is metered from receipts for
@@ -118,16 +119,15 @@ pilots generate the real evidence: renewal + feedback.)
 
 ## Milestones (pillar tracks; charter phases in brackets)
 
-M0 KERNEL SPIKE [Phase 0] - Clarity track: definition
-   models (DONE, slice 1), dataenginex check, state store,
-   receipt
-   v1, DuckDB + DuckLake on the retail golden dataset;
-   kernel alerting hooks. In parallel, Foresight and Action
+M0 KERNEL SPIKE [Phase 0] - Clarity track: COMPLETE -
+   definition models, dataenginex check, state store,
+   receipt v1, DuckDB + DuckLake run on the retail golden
+   dataset, kernel alerting hooks. In parallel, Foresight and Action
    tracks deliver their DESIGN PACKS (definitions, gates,
    receipts) for adoption. GATE: the retail starter builds
    using ONLY the public API; both pillar design packs
    adopted (charter OBJ-1..OBJ-3, design half).
-M1 DEX LOCAL + PILLAR V0 PROOFS [Phase 1] - runtime:
+M1 RUNTIME LOCAL + PILLAR V0 PROOFS [Phase 1] - runtime:
    init/check/run/receipt/serve over all pillars'
    definitions; starter with sample data; quarantine;
    Docker image + PyPI release (OBJ-4). Foresight v0: the
