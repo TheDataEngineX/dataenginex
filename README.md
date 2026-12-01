@@ -42,3 +42,15 @@ Next:
   (if it cannot be built, the API is wrong - decision 0021).
 
 License: Apache-2.0 (decision 0003).
+
+## Dependency security check
+
+The dependency audit runs on pull requests and pushes to `main`. It checks
+the versions resolved in `uv.lock` with `pip-audit`; it reports known
+vulnerabilities and does not update packages automatically. To run the same
+check locally:
+
+```bash
+uv sync --locked --extra dev --no-install-project
+uv run --no-sync pip-audit
+```
