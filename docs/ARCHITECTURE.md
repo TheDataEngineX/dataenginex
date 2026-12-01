@@ -1,12 +1,14 @@
 # DataEngineX - Layered Architecture (kernel + three pillars)
 
-Rewritten 2026-11-23 to match the Project Charter. The layering
+Rewritten 2026-11-23 to match the Project Charter; status
+lines updated 2026-11-30. The layering
 verdict from Oct 2026 stands (foundation -> runtime -> apps,
 rules R1-R5); what changed is what sits in the foundation: a
 SHARED KERNEL plus THREE PILLAR SYSTEMS of equal standing -
 Clarity (Data), Foresight (ML), Action (AI). Governing doc:
 PROJECT_CHARTER.md. Pillar detail: DATA_LAYER_SYSTEM.md
-(Clarity) and design/SYSTEM_DESIGN.md (all three).
+(Clarity) and SYSTEM_DESIGN.md (all three), both in this
+folder.
 
 ## The layers
 
@@ -23,7 +25,7 @@ LAYER 0 - THE KERNEL AND THE PILLAR SYSTEMS (open source).
   - CLARITY / Data System (in `dataenginex` today): Source,
     Structure, Contract, Metric (semantic definitions),
     Layer, Transform, Pipeline; fixed medallion executor;
-    DuckDB engine. Status: M0 in progress.
+    DuckDB engine. Status: M0 complete; M1 in progress.
   - FORESIGHT / ML System (own package when it starts):
     FeatureSet, Model, Evaluation, Prediction definitions;
     training/evaluation runner; registry integration
@@ -39,7 +41,8 @@ LAYER 0 - THE KERNEL AND THE PILLAR SYSTEMS (open source).
   serve primitives, cloud/tenant concepts, domain logic.
   Character: small, boring, stable; changes reluctantly.
 
-LAYER 1 - RUNTIME: `dex` (repo dex-studio). Depends on the
+LAYER 1 - RUNTIME (repo dex-studio; the command is
+  `dataenginex`, decision 0012). Depends on the
   Layer 0 packages, pinned by minor version. Contents:
   project loader, CLI (init / check / run / receipt /
   serve) for ALL pillars' definitions, one container image
@@ -96,7 +99,7 @@ R5 THE PROJECT FORMAT BELONGS TO LAYER 0. Definition files
   GitHub org TheDataEngineX:
     dataenginex/   Layer 0: kernel + Clarity system
                    (src/dataenginex), docs/decisions/
-    dex-studio/    Layer 1: dex runtime (src/dex_studio)
+    dex-studio/    Layer 1: runtime (src/dex_studio)
     website/       TheDataEngineX.org (rewrite after the
                    first release, charter P8)
     .github/       org profile
@@ -110,7 +113,7 @@ R5 THE PROJECT FORMAT BELONGS TO LAYER 0. Definition files
 ## Build order
 
 Sequencing lives in the charter roadmap (Phase 0-4) and
-design/PRODUCT_DESIGN.md (milestones M0-M5 on three pillar
+PRODUCT_DESIGN.md in this folder (milestones M0-M5 on three pillar
 tracks). The architectural constraint on that order: kernel
 mechanisms land only via R3, pillar systems prove themselves
 on the retail scenario before any app composes them, and no

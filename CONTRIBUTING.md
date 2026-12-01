@@ -1,8 +1,8 @@
 # Contributing
 
 How work happens in this repo: main plus feature branches, everything
-through a pull request, nothing merges without the founder's review
-(decision 0002 in docs/decisions/).
+through a pull request, nothing merges without the project
+lead's review (decision 0002 in docs/decisions/).
 
 ## Branching
 

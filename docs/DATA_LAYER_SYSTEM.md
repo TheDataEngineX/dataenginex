@@ -3,11 +3,13 @@
 Rewritten 2026-11-23 as the design of P1 in the Project
 Charter: the CLARITY pillar's system ("what is true?"), owned by
 the Data practice. It stands on the shared kernel
-(LAYERED_ARCHITECTURE.md) beside its equal siblings, the
+(docs/ARCHITECTURE.md) beside its equal siblings, the
 Foresight (ML) and Action (AI) systems, whose designs live
-in design/SYSTEM_DESIGN.md. Status: design adopted as the
-M0 build spec; definition models (slice 1) are built and
-tested; the rest is built milestone by milestone.
+in docs/SYSTEM_DESIGN.md. Status: design adopted as the
+M0 build spec; the M0 kernel is complete and tested
+(definitions, check, state store, receipts, the DuckDB +
+DuckLake run, and the retail golden dataset). Contract
+gates with quarantine are M1 work, in progress.
 
 ## Design principle
 
