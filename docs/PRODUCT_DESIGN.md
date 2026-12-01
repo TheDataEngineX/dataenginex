@@ -51,7 +51,7 @@ Features that add burden need paying proof first.
 - RECEIPT EXPLORER: receipts need a viewer. The cloud's
   catalog UI includes a receipt explorer (runs of all four
   kinds - pipeline, training, prediction, AI session - in
-  one list, each opening to its proof). Locally, `dex
+  one list, each opening to its proof). Locally, `dataenginex
   receipt` is the same view in the terminal. This is the
   lite catalog/observability surface the Nov 2026 research
   calls table stakes - built from receipts, not a second
@@ -119,7 +119,8 @@ pilots generate the real evidence: renewal + feedback.)
 ## Milestones (pillar tracks; charter phases in brackets)
 
 M0 KERNEL SPIKE [Phase 0] - Clarity track: definition
-   models (DONE, slice 1), dex check, state store, receipt
+   models (DONE, slice 1), dataenginex check, state store,
+   receipt
    v1, DuckDB + DuckLake on the retail golden dataset;
    kernel alerting hooks. In parallel, Foresight and Action
    tracks deliver their DESIGN PACKS (definitions, gates,

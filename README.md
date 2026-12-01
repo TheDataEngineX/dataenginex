@@ -7,33 +7,38 @@ into a fixed Bronze / Silver / Gold medallion on DuckDB, with contract
 checks, quarantine for bad rows, idempotent re-runs, and one receipt
 per run.
 
-This package is Layer 0 of the DataEngineX rebuild: the abstract data
-layer system. It contains definitions and one local engine. No UI, no
-accounts, no cloud, no domain logic. Apps (the dex runtime, the future
-cloud service, and domain apps) depend on this package, never the other
-way around.
+This package is Layer 0 of DataEngineX: the data layer system. It
+contains definitions and one local engine. No UI, no accounts, no
+cloud, no domain logic. Apps (the runtime, the future cloud service,
+and domain apps) depend on this package, never the other way around.
 
-Status: fresh start (2026-10-28). The previous v0.7.0 codebase was
-removed in full; this rebuild starts at version 0.0.1. Only what is
-listed below exists - nothing else is promised yet.
+Status: initial version 0.0.1. The M0 kernel is complete and tested.
+Only what is listed below exists - nothing else is promised yet.
 
 Exists now:
-- Package skeleton, decision log (docs/decisions/)
-- Structure and Contract definitions (Python-first, Pydantic v2)
+- Definitions (Python-first, Pydantic v2): Source, Structure,
+  Contract, Transform, Pipeline, Project - with validate_project()
+  checking a whole project without running it.
+- One local engine: a pipeline run on DuckDB + DuckLake into the
+  fixed medallion, with contract checks and quarantine.
+- State store (SQLite: pipeline intervals, snapshots, receipt
+  index) - owned from day one (decision 0007).
+- Receipt for every run (OpenLineage-shaped, with cost and
+  quality facets).
+- The retail golden dataset as the canonical example
+  (examples/retail/), and the test suite covering all of it.
 
-Next milestone (M0 kernel spike, from the 2026-10-28 design study):
-- [x] Structure and Contract definitions (Python-first, Pydantic v2)
-- [x] dataenginex check: validate a project without running it
-- [x] State store (SQLite: pipeline intervals, snapshots, receipt
-      index) - owned from day one (decision 0007)
-- [x] Receipt v1 (OpenLineage-shaped superset + cost/quality facets)
-- [x] One pipeline run on DuckDB + DuckLake with a run receipt
-- [x] Retail golden dataset as the canonical example (examples/retail/)
+Design and decisions:
+- docs/ holds the design pack: VISION, ARCHITECTURE,
+  DATA_LAYER_SYSTEM, SYSTEM_DESIGN, PRODUCT_DESIGN.
+- docs/decisions/ holds the decision log (0001-0023 and the ADR
+  log) - accepted decisions govern where older design text and
+  the code disagree.
 
-Gate: Jay builds the retail starter using only the public API
-(if he cannot, the API is wrong - decision 0021).
-
-The milestone sequence M0-M5 (PRODUCT_DESIGN) and decisions
-0003-0023 live in docs/decisions/.
+Next:
+- M1: the runtime (dex-studio repo) gains run and receipt
+  commands over this API; serve follows.
+- Gate: the retail starter built using only this public API
+  (if it cannot be built, the API is wrong - decision 0021).
 
 License: Apache-2.0 (decision 0003).
