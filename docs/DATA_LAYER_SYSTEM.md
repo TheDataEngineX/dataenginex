@@ -76,7 +76,7 @@ that test keeps the kernel small.
    semantic definitions measurably raise AI answer accuracy.
    Sequenced: defined with the Retail app (M2 era), designed
    now so Gold is modeled to receive them.
-8. SERVING - how finished data is used: dex serve API over
+8. SERVING - how finished data is used: dataenginex serve API over
    Gold and metrics, extracts, and the read-only MCP server
    (runtime concern, ADR-018). Apps read through serving,
    never by scraping a layer's files.
@@ -132,7 +132,7 @@ Python-first definitions (the M0 models, retail example):
 a Structure `orders` with typed columns and a primary key;
 a Contract referencing it with not-null and unique rules
 and compatibility mode; a Project tying sources, structures
-and contracts together - validated by `dex check` before
+and contracts together - validated by `dataenginex check` before
 anything runs, exported to JSON/ODCS without loss. A junior
 starts from the retail starter and edits; an experienced
 developer writes exactly these models and nothing more.
