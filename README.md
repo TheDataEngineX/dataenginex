@@ -1,59 +1,71 @@
 # dataenginex
 
-The data layer foundation for small and medium business data work.
+The foundation package of TheDataEngineX - the data layer system for
+small and medium business data work.
 
 Define your data structures, contracts, and layers in Python. Run them
 into a fixed Bronze / Silver / Gold medallion on DuckDB, with contract
 checks, quarantine for bad rows, idempotent re-runs, and one receipt
 per run.
 
-This package is Layer 0 of DataEngineX: the data layer system. It
-contains definitions and one local engine. No UI, no accounts, no
-cloud, no domain logic. Apps (the runtime, the future cloud service,
-and domain apps) depend on this package, never the other way around.
+We help small businesses know what is true, see what is coming, and
+act on it. This package is where "what is true" is built: it is the
+home of CLARITY (the Data System) and of the shared kernel the other
+two pillars - FORESIGHT (ML) and ACTION (AI) - stand on.
 
-Status: initial version 0.0.1. The M0 kernel is complete and tested.
-Only what is listed below exists - nothing else is promised yet.
+## Where this sits
 
-Exists now:
-- Definitions (Python-first, Pydantic v2): Source, Structure,
-  Contract, Transform, Pipeline, Project - with validate_project()
-  checking a whole project without running it.
-- One local engine: a pipeline run on DuckDB + DuckLake into the
-  fixed medallion, with contract checks and quarantine.
-- State store (SQLite: pipeline intervals, snapshots, receipt
-  index) - owned from day one (decision 0007).
-- Receipt for every run (OpenLineage-shaped, with cost and
-  quality facets).
-- The retail golden dataset as the canonical example
-  (examples/retail/), and the test suite covering all of it.
+Layer 0 of the platform. Definitions and one local engine. No UI, no
+accounts, no cloud, no domain logic. The runtime (dex-studio), the
+future cloud service, and the domain apps depend on this package
+through its public API - never the other way around.
 
-Design and decisions:
-- docs/ holds the design pack: VISION, ARCHITECTURE,
-  DATA_LAYER_SYSTEM, SYSTEM_DESIGN, PRODUCT_DESIGN.
-- docs/decisions/ holds the decision log (0001-0023 and the ADR
-  log) - accepted decisions govern where older design text and
-  the code disagree.
+Design documents live in [docs/](docs/): the vision, the layered
+architecture, the data layer system, the system and product designs,
+and the decision log (docs/decisions/, records 0001-0023).
 
-Gate: Jay builds the retail starter using only the public API
-(if he cannot, the API is wrong - decision 0021).
+## Status
 
-Next milestone (M1 dex local, from the 2026-10-28 design study):
-- [x] Contract gates: not-null and unique violations move to
-      queryable quarantine tables (M1a)
-- [x] Idempotent re-runs: an unchanged definition refuses to re-run
-      after success unless forced (M1a)
-- [ ] init template with the retail sample data (M1b)
-- [ ] Docker image, PyPI releases, old versions yanked (M1c)
-- Gate: 3 external users finish the tutorial unaided.
+Initial version 0.0.1, Apache-2.0. The M0 kernel is complete on main:
 
-License: Apache-2.0 (decision 0003).
+- Structure and Contract definitions (Python-first, Pydantic models)
+- `check`: validate a project without running it
+- State store (SQLite: pipeline intervals, snapshots, receipt index),
+  owned from day one (decision 0007)
+- Receipt v1 (OpenLineage-shaped superset with cost/quality facets)
+- One pipeline run on DuckDB + DuckLake with a run receipt
+- Retail golden dataset as the canonical example (examples/retail/)
+- Test suite covering the kernel end to end
 
-## Sensitive columns and quarantine
+In progress (Phase 0, December 2026):
 
-Set `sensitive=True` on a `Column` to prevent its value from being copied
-into quarantine Parquet files. DEX writes `NULL` for that column in
-quarantine while retaining other row fields for diagnosis. This applies
-only to quarantine artifacts; source files and regular layer outputs are
-unchanged. Treat the workspace and source files as sensitive, and mark
-the column sensitive in each `Structure` where it appears.
+- M1a contract gates with quarantine, on the feature/m1-local-loop
+  branch
+- The Phase 0 gate: build the retail starter using only the public
+  API (issue #6). If the starter cannot be built on the public API,
+  the API is wrong (decision 0021)
+
+Delivery across the organization is tracked on the
+[TheDataEngineX - Delivery](https://github.com/orgs/TheDataEngineX/projects/3)
+board.
+
+## Quick start
+
+Requires Python 3.11+.
+
+```bash
+git clone git@github.com:TheDataEngineX/dataenginex.git
+cd dataenginex
+pip install -e ".[dev]"
+pytest
+```
+
+Then read examples/retail/ - the golden dataset is the fastest way
+to see what a project looks like and what a run produces.
+
+## Contributing
+
+Contributions are welcome under the Apache-2.0 license; sign-off is
+by the Developer Certificate of Origin (DCO, decision 0003). Design
+changes go through the decision log in docs/decisions/ - propose the
+record before the code that depends on it.
